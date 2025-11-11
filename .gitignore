@@ -1,0 +1,104 @@
+# ============================================================================
+# 양자-고전 하이브리드 프레임워크 - .gitignore
+# ============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 가상 환경
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# 환경 변수 및 API 키
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.token
+
+# 데이터 파일
+data/raw/**/*
+data/processed/**/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/models/.gitkeep
+!data/results/.gitkeep
+
+# 모델 파일
+*.pkl
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+data/models/**/*
+!data/models/.gitkeep
+
+# 로그 파일
+*.log
+logs/
+*.log.*
+
+# 결과 파일
+data/results/**/*
+!data/results/.gitkeep
+
+# 테스트 커버리지
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# 문서 빌드
+docs/_build/
+docs/_static/
+
+# 임시 파일
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# OS 파일
+Thumbs.db
+.DS_Store
+
+# 기타
+*.pyc
+*.pyo
+*.pyd
+
