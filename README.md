@@ -1,140 +1,173 @@
 # 양자-고전 하이브리드 프레임워크를 이용한 강건한 암호화폐 자동매매 에이전트
 
-## 프로젝트 개요
+## 📋 프로젝트 개요
 
-이 프로젝트는 논문 **"양자-고전 하이브리드 프레임워크를 이용한 강건한 암호화폐 자동매매 에이전트 연구"**에 기술된 TSE (Triage-Synthesis-Execution) 모델을 완전히 작동하는 Python 코드로 구현한 것입니다.
+이 프로젝트는 논문 "양자-고전 하이브리드 프레임워크를 이용한 강건한 암호화폐 자동매매 에이전트 연구"를 기반으로 구현된 TSE (Triage-Synthesis-Execution) 아키텍처의 암호화폐 자동매매 시스템입니다.
 
 ### 핵심 아키텍처
 
-- **Triage 계층**: XGBoost 기반 시장 국면 분류기
-- **Synthesis 계층**: LVLM 기반 전략 생성기 (InternVL2-Llama3-8B + QLoRA)
-- **Execution 계층**: QAOA 기반 양자 최적화 실행기
+```
+Triage 계층 (XGBoost)
+    ↓ 신뢰도 기반 라우팅
+Synthesis 계층 (InternVL2-8B) [신뢰도 낮을 때만]
+    ↓
+Execution 계층 (QAOA - 양자 최적화)
+    ↓
+최종 거래 결정
+```
 
-## 주요 기능
-
-1. **멀티모달 데이터 처리**: 시세, 뉴스, 온체인 데이터 통합 분석
-2. **계층적 의사결정**: Triage → Synthesis → Execution 3단계 프로세스
-3. **양자 최적화**: QAOA를 이용한 전술 실행 최적화
-4. **백테스팅**: Walk-Forward 교차 검증을 통한 성능 평가
-
-## 빠른 시작
-
-자세한 내용은 [QUICKSTART.md](QUICKSTART.md)를 참조하세요.
+## 🚀 빠른 시작
 
 ### 1. 환경 설정
 
 ```bash
-# 가상 환경 생성 및 활성화
+# 저장소 클론
+git clone https://github.com/YOUR_USERNAME/REPO_NAME.git
+cd quantum_trader
+
+# 가상 환경 생성 (선택)
 python -m venv venv
-venv\Scripts\activate  # Windows
-# source venv/bin/activate  # Linux/Mac
+source venv/bin/activate  # Windows: venv\Scripts\activate
 
-# 의존성 설치
+# 패키지 설치
 pip install -r requirements.txt
-
-# 환경 변수 설정
-cp env.example .env
-# .env 파일을 열어 API 키 입력
 ```
 
-### 2. 모델 학습
+### 2. 환경 변수 설정
+
+`.env.example` 파일을 참고하여 `.env` 파일 생성:
+
+```env
+# Binance API (선택)
+BINANCE_API_KEY=your_api_key
+BINANCE_API_SECRET=your_api_secret
+
+# NewsAPI (선택)
+NEWS_API_KEY=your_news_api_key
+
+# Glassnode API (선택)
+GLASSNODE_API_KEY=your_glassnode_api_key
+
+# IBM Quantum API (선택)
+IBM_QUANTUM_API_TOKEN=your_token
+
+# 로컬 모델 경로 (선택)
+SYNTHESIS_MODEL_PATH=D:/AI/Quantum/model/InternVL2_8B
+```
+
+### 3. 모델 학습
 
 ```bash
 # Triage 모델 학습
 python scripts/train_triage.py
 ```
 
-### 3. 백테스팅 실행
+### 4. 백테스팅 실행
 
 ```bash
-# 전체 시스템 실행
-python main.py
+# 성과 테스트
+python scripts/run_performance_test.py
+
+# 결과 시각화
+python scripts/visualize_results.py
 ```
 
-## 프로젝트 구조
+## 📊 최근 백테스팅 결과
+
+### 실제 데이터 기반 (3개월, 2025-08-19 ~ 2025-11-11)
+
+| 지표 | 값 |
+|------|-----|
+| 누적 수익률 | **1,371.75%** |
+| 샤프 비율 | 0.6869 |
+| 총 거래 횟수 | 15,580회 |
+| 승률 | 7.01% |
+| 최대 낙폭 | 63.13% |
+| 총 손익 | 367,277.35 USDT |
+
+**상세 결과**: `FINAL_COMPREHENSIVE_RESULTS.md` 참조
+
+## 📁 프로젝트 구조
 
 ```
 quantum_trader/
-├── config/              # 설정 파일
-│   ├── config.py       # 중앙 설정
-│   ├── model_config.py # 모델 설정
-│   └── quantum_config.py # 양자 컴퓨팅 설정
-├── data/                # 데이터 저장소
-│   ├── raw/            # 원시 데이터
-│   ├── processed/      # 전처리된 데이터
-│   ├── models/         # 학습된 모델
-│   └── results/        # 실험 결과
-├── notebooks/           # Jupyter Notebook
-├── src/                 # 핵심 소스 코드
-│   ├── data_pipeline/  # 데이터 파이프라인
-│   ├── classical_ai/   # 고전 AI 계층
-│   ├── quantum_ai/     # 양자 AI 계층
-│   ├── backtesting/    # 백테스팅 엔진
-│   └── utils/          # 유틸리티
-├── tests/               # 테스트 코드
-├── scripts/             # 실행 스크립트
-├── main.py             # 메인 실행 스크립트
-└── requirements.txt    # 의존성 패키지
+├── config/                 # 설정 파일
+│   ├── config.py          # 중앙 설정
+│   ├── model_config.py    # 모델 설정
+│   └── quantum_config.py  # 양자 컴퓨팅 설정
+├── src/                   # 소스 코드
+│   ├── data_pipeline/     # 데이터 파이프라인
+│   ├── classical_ai/      # 고전 AI (Triage, Synthesis)
+│   ├── quantum_ai/        # 양자 AI (QAOA)
+│   ├── backtesting/       # 백테스팅 프레임워크
+│   └── agent.py           # TSE 에이전트
+├── scripts/               # 실행 스크립트
+│   ├── train_triage.py    # Triage 모델 학습
+│   ├── run_performance_test.py  # 성과 테스트
+│   ├── visualize_results.py     # 결과 시각화
+│   └── download_real_data.py    # 실제 데이터 다운로드
+├── data/                  # 데이터
+│   ├── raw/              # 원시 데이터
+│   ├── processed/        # 처리된 데이터
+│   ├── models/           # 학습된 모델
+│   └── results/          # 백테스팅 결과
+└── tests/                # 테스트
 ```
 
-## 주요 모듈
+## 🔧 주요 기능
 
-### 데이터 파이프라인
-- `MarketDataLoader`: Binance API를 통한 시세 데이터 수집
-- `NewsDataLoader`: NewsAPI를 통한 뉴스 데이터 수집
-- `OnChainDataLoader`: Glassnode API를 통한 온체인 데이터 수집
-- `DataSynchronizer`: 멀티모달 데이터 동기화
+### 1. Triage 계층
+- XGBoost 기반 시장 국면 분류 (상승/하락/횡보)
+- 57개 기술적 지표 계산
+- 신뢰도 기반 동적 라우팅
 
-### 고전 AI 계층
-- `TechnicalIndicators`: 약 50개의 기술적 지표 계산
-- `TriageModel`: XGBoost 기반 시장 국면 분류
-- `SynthesisModel`: LVLM 기반 전략 생성
-- `StrategyVectorizer`: 전략 텍스트 벡터화
+### 2. Synthesis 계층
+- InternVL2-8B 기반 전략 생성
+- 멀티모달 데이터 처리 (차트, 뉴스, 온체인)
+- QLoRA 파인튜닝 지원
 
-### 양자 AI 계층
-- `TacticalExecutionProblem`: 전술 실행 문제 공식화
-- `QUBOConverter`: QUBO 형태로 변환
-- `QAOASolver`: QAOA 알고리즘으로 최적화
-- `IBMQuantumProvider`: IBM Quantum Platform 연결
+### 3. Execution 계층
+- QAOA 기반 양자 최적화
+- QUBO 문제 변환
+- IBM Quantum Platform 통합
 
-### 백테스팅
-- `Backtester`: Walk-Forward 교차 검증
-- `Portfolio`: 포트폴리오 관리
-- `PerformanceMetrics`: 성능 지표 계산
+### 4. 백테스팅
+- Walk-Forward 검증
+- 성과 지표 계산 (Sharpe Ratio, MDD, 등)
+- 결과 시각화
 
-## 설정
+## 📚 문서
 
-모든 설정은 `config/config.py`에서 관리됩니다. 주요 설정:
+- `README.md` - 프로젝트 개요 (이 파일)
+- `QUICKSTART.md` - 빠른 시작 가이드
+- `FINAL_COMPREHENSIVE_RESULTS.md` - 최종 백테스팅 결과
+- `DATA_PATHS_GUIDE.md` - 데이터 경로 가이드
+- `NEXT_STEPS.md` - 다음 단계 가이드
 
-- **API 키**: 환경 변수로 관리 (`.env` 파일)
-- **양자 컴퓨팅**: `USE_SIMULATOR=true`로 시뮬레이터 사용 가능
-- **백테스팅**: Walk-Forward 기간 설정
+## 🛠️ 요구사항
 
-## 성능 목표
+- Python 3.8+
+- 주요 패키지:
+  - xgboost
+  - torch, transformers
+  - qiskit, qiskit-optimization
+  - pandas, numpy
+  - matplotlib
 
-- **Sharpe Ratio**: ≥ 6.80
-- **MDD**: 최소화
-- **Baseline 대비**: 우수한 성능
+전체 목록: `requirements.txt`
 
-## 참고 자료
-
-- 논문 PDF: `doc/양자-고전 하이브리드 프레임워크를 이용한 강건한 암호화폐 자동매매 에이전트 연구.pdf`
-- 핵심 요약: `doc/PDF_핵심요약.txt`
-- 개발 계획서: `doc/개발계획서_단계별_구현가이드.md`
-- 실습 가이드:
-  - `doc/QAOA_실습가이드.txt`
-  - `doc/QAOA_고급기술_실습가이드.txt`
-  - `doc/Qiskit_Runtime_실습가이드.txt`
-  - `doc/IBM_Quantum_Platform_사용가이드.txt`
-
-## 라이선스
+## 📝 라이선스
 
 이 프로젝트는 연구 목적으로 개발되었습니다.
 
-## 문의
+## 🤝 기여
 
-프로젝트 관련 문의사항은 이슈를 등록해주세요.
+이슈 및 풀 리퀘스트를 환영합니다.
 
-## 변경 이력
+## 📧 문의
 
-자세한 변경 이력은 [CHANGELOG.md](CHANGELOG.md)를 참조하세요.
+프로젝트 관련 문의사항이 있으시면 이슈를 등록해주세요.
+
+---
+
+**참고**: 이 프로젝트는 논문 연구를 기반으로 구현되었으며, 실제 거래에 사용하기 전에 충분한 테스트와 검증이 필요합니다.
